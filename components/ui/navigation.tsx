@@ -138,7 +138,7 @@ export function Navigation({ walletAddress, onConnectClick, onDisconnect }: Navi
                 onClick={onConnectClick}
                 className="px-6 py-2.5 bg-[#FF9500] text-black font-bold text-sm uppercase tracking-wide hover:bg-[#FFB340] transition-colors"
               >
-                Join Waitlist
+                Join Testnet
               </button>
             )}
           </div>
