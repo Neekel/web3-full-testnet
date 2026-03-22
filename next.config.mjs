@@ -3,28 +3,16 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
   images: {
     unoptimized: true,
   },
-  // Optimize build performance
-  swcMinify: true,
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production' ? {
       exclude: ['error', 'warn'],
     } : false,
   },
-  // Reduce bundle size
   experimental: {
     optimizePackageImports: ['lucide-react', '@radix-ui/react-icons'],
-  },
-  // API body size limit (1MB)
-  api: {
-    bodyParser: {
-      sizeLimit: '1mb',
-    },
   },
   serverExternalPackages: [
     'pino', 
@@ -36,70 +24,8 @@ const nextConfig = {
     'pino-elasticsearch',
     'why-is-node-running'
   ],
-  // Webpack configuration for production builds
-  webpack: (config, { isServer, dev }) => {
-    // Exclude test files and dev dependencies
-    config.module = config.module || {};
-    config.module.rules = config.module.rules || [];
-    
-    // Ignore problematic file types that cause build errors
-    config.module.rules.push({
-      test: /\.(sh|md|zip|LICENSE|test\.js|test\.ts|test\.mjs|spec\.js|spec\.ts|bench\.js)$/,
-      type: 'asset/resource',
-      generator: {
-        emit: false,
-      },
-    });
-
-    // Configure resolve
-    config.resolve = config.resolve || {};
-    config.resolve.alias = config.resolve.alias || {};
-    
-    if (!isServer) {
-      config.resolve.fallback = {
-        ...config.resolve.fallback,
-        fs: false,
-        net: false,
-        tls: false,
-        crypto: false,
-      };
-    }
-    
-    // Optimize for production
-    if (!dev) {
-      config.optimization = {
-        ...config.optimization,
-        moduleIds: 'deterministic',
-        runtimeChunk: 'single',
-        splitChunks: {
-          chunks: 'all',
-          cacheGroups: {
-            default: false,
-            vendors: false,
-            framework: {
-              name: 'framework',
-              chunks: 'all',
-              test: /[\\/]node_modules[\\/](react|react-dom|scheduler|prop-types|use-subscription)[\\/]/,
-              priority: 40,
-              enforce: true,
-            },
-            lib: {
-              test: /[\\/]node_modules[\\/]/,
-              name(module) {
-                const packageName = module.context.match(/[\\/]node_modules[\\/](.*?)([\\/]|$)/)[1];
-                return `npm.${packageName.replace('@', '')}`;
-              },
-              priority: 30,
-              minChunks: 1,
-              reuseExistingChunk: true,
-            },
-          },
-        },
-      };
-    }
-    
-    return config;
-  },
+  // Empty turbopack config to silence the warning
+  turbopack: {},
   async headers() {
     return [
       {
