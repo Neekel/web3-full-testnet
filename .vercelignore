@@ -1,0 +1,58 @@
+# Test files - aggressive exclusion
+**/test/**
+**/tests/**
+**/__tests__/**
+**/*.test.js
+**/*.test.ts
+**/*.test.tsx
+**/*.test.mjs
+**/*.spec.js
+**/*.spec.ts
+**/*.spec.tsx
+**/*.spec.mjs
+
+# Benchmark files
+**/bench.js
+**/benchmark/**
+**/*.bench.js
+
+# Development files
+**/.git
+**/.github
+**/node_modules/**/test
+**/node_modules/**/tests
+**/node_modules/**/__tests__
+**/node_modules/**/*.test.*
+**/node_modules/**/*.spec.*
+**/node_modules/**/bench.js
+**/node_modules/**/benchmark
+
+# WalletConnect specific test files
+**/node_modules/@walletconnect/**/test/**
+**/node_modules/@walletconnect/**/tests/**
+**/node_modules/@walletconnect/**/*.test.*
+**/node_modules/@walletconnect/**/bench.js
+
+# Documentation and non-code files
+**/*.md
+!README.md
+**/*.sh
+**/*.zip
+**/LICENSE
+**/CHANGELOG.md
+
+# Backup files
+_github_ready_backup/
+
+# Contracts (not needed for frontend build)
+contracts-deploy/
+contracts/hardhat/
+contracts/test/
+
+# Scripts (not needed for build)
+scripts/test-*.js
+scripts/check-*.js
+scripts/setup-*.js
+
+# Docs (not needed for build)
+docs/

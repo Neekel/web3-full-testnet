@@ -1,0 +1,21 @@
+{
+  "buildCommand": "npm install --prefer-offline --no-audit --no-fund && npm run build",
+  "installCommand": "npm install --prefer-offline --no-audit --no-fund --legacy-peer-deps",
+  "framework": "nextjs",
+  "crons": [
+    {
+      "path": "/api/admin/validate-transactions",
+      "schedule": "0 0 * * *"
+    },
+    {
+      "path": "/api/internal/cleanup-rate-limits",
+      "schedule": "0 2 * * *"
+    }
+  ],
+  "regions": ["iad1"],
+  "functions": {
+    "app/api/**/*.ts": {
+      "maxDuration": 10
+    }
+  }
+}
