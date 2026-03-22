@@ -24,8 +24,37 @@ const nextConfig = {
     'pino-elasticsearch',
     'why-is-node-running'
   ],
-  // Empty turbopack config to silence the warning
-  turbopack: {},
+  // Webpack configuration for production builds
+  webpack: (config, { isServer }) => {
+    // Exclude test files and dev dependencies
+    config.module = config.module || {};
+    config.module.rules = config.module.rules || [];
+    
+    // Ignore problematic file types that cause build errors
+    config.module.rules.push({
+      test: /\.(sh|md|zip|LICENSE|test\.js|test\.ts|test\.mjs|spec\.js|spec\.ts|bench\.js)$/,
+      type: 'asset/resource',
+      generator: {
+        emit: false,
+      },
+    });
+
+    // Configure resolve
+    config.resolve = config.resolve || {};
+    config.resolve.alias = config.resolve.alias || {};
+    
+    if (!isServer) {
+      config.resolve.fallback = {
+        ...config.resolve.fallback,
+        fs: false,
+        net: false,
+        tls: false,
+        crypto: false,
+      };
+    }
+    
+    return config;
+  },
   async headers() {
     return [
       {
