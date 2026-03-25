@@ -187,15 +187,15 @@ Issued At: ${issuedAt}`
             .single()
           
           if (referrer) {
-            // Award referral bonus via smart contract (10 KCODE to both)
+            // Award referral bonus via smart contract (5 KCODE for new user, 1 KCODE for referrer)
             const { rewardUserWithKcode } = await import("@/lib/web3/backend-contracts")
             
             try {
               // Reward referrer
-              await rewardUserWithKcode(referrer.wallet_address, 10, "Referral Bonus")
+              await rewardUserWithKcode(referrer.wallet_address, 1, "Referral Bonus")
               
               // Reward new user
-              await rewardUserWithKcode(walletAddress, 10, "Welcome Bonus")
+              await rewardUserWithKcode(walletAddress, 5, "Welcome Bonus")
               
               console.log("[WalletAuth] ✅ Referral bonus awarded via smart contract")
             } catch (contractError) {
