@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server"
-import { createClient } from "@/lib/supabase/server"
+import { createAdminClient } from "@/lib/supabase/admin"
 import { isValidEvmAddress } from "@/lib/anti-abuse/validators"
 import { isAdmin } from "@/lib/admin/auth"
 import { checkAdminRateLimit } from "@/lib/security/admin-rate-limiter"
@@ -95,7 +95,7 @@ export async function GET(request: NextRequest) {
       details: { success: true }
     })
 
-    const supabase = await createClient()
+    const supabase = createAdminClient()
 
     // Get statistics
     const [
