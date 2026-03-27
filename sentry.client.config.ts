@@ -1,6 +1,7 @@
 import * as Sentry from "@sentry/nextjs";
 
-const dsn = process.env.NEXT_PUBLIC_SENTRY_DSN;
+// Hardcode DSN for client-side to avoid process.env issues
+const dsn = "https://0e85b1b7b0737dfb7c9267305f2f1c1c@o4511087246901248.ingest.us.sentry.io/4511087249850368";
 
 console.log('[Sentry Client] Initializing with DSN:', dsn ? 'DSN is set' : 'DSN is missing');
 
@@ -10,8 +11,7 @@ Sentry.init({
   debug: true, // Enable debug mode to see what's happening
 
   // Set tracesSampleRate to 1.0 to capture 100% of transactions for performance monitoring.
-  // We recommend adjusting this value in production
-  tracesSampleRate: process.env.NODE_ENV === 'production' ? 0.1 : 1.0,
+  tracesSampleRate: 1.0,
 
   // Capture Replay for 10% of all sessions,
   // plus for 100% of sessions with an error
@@ -22,7 +22,7 @@ Sentry.init({
   // `release` value here - use the environment variable `SENTRY_RELEASE`, so
   // that it will also get attached to your source maps
   
-  environment: process.env.NODE_ENV,
+  environment: typeof window !== 'undefined' ? 'production' : 'development',
   
   // Ignore common errors
   ignoreErrors: [
@@ -42,11 +42,8 @@ Sentry.init({
   ],
   
   beforeSend(event, hint) {
-    // Log events in development
-    if (process.env.NODE_ENV === 'development') {
-      console.log('[Sentry] Event captured in dev:', event);
-      // Still send to Sentry for testing
-    }
+    // Log events for debugging
+    console.log('[Sentry] Event captured:', event);
     
     // Filter out wallet connection errors (user-initiated)
     const error = hint.originalException;
