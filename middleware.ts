@@ -92,8 +92,6 @@ export async function middleware(request: NextRequest) {
       "/api/telegram/verify-secure", // Telegram secure verification (new)
       "/api/waitlist/",               // Waitlist endpoints
       "/api/debug/",                  // Debug endpoints (remove in production!)
-      "/api/sentry-example-api",      // Sentry test endpoint (remove after testing!)
-      "/api/test-sentry",             // Sentry test endpoint (remove after testing!)
       // "/api/telegram/verify-bot", // Telegram Bot API verification - REMOVED from public
     ]
 
