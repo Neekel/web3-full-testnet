@@ -1,7 +1,13 @@
 import * as Sentry from "@sentry/nextjs";
 
+const dsn = process.env.NEXT_PUBLIC_SENTRY_DSN;
+
+console.log('[Sentry Client] Initializing with DSN:', dsn ? 'DSN is set' : 'DSN is missing');
+
 Sentry.init({
-  dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
+  dsn: dsn,
+  
+  debug: true, // Enable debug mode to see what's happening
 
   // Set tracesSampleRate to 1.0 to capture 100% of transactions for performance monitoring.
   // We recommend adjusting this value in production
