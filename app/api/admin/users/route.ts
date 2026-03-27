@@ -131,13 +131,6 @@ export async function GET(request: NextRequest) {
     } else {
       console.log("[API] Meditations fetched:", meditations?.length || 0)
     }
-      .in("referrer_id", userIds)
-
-    if (referralsError) {
-      console.error("[API] Error fetching referrals:", referralsError)
-    } else {
-      console.log("[API] Referrals fetched:", referrals?.length || 0)
-    }
 
     // Calculate statistics for each user
     console.log("[API] Step 7: Calculating statistics...")
