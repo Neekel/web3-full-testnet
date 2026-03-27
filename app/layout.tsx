@@ -5,13 +5,10 @@ import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { ToastProvider } from "@/components/ui/toast"
 import { Web3Provider } from "./providers"
-import dynamic from "next/dynamic"
+import GoogleAnalytics from "./google-analytics"
+import { MicrosoftClarity } from "@/components/analytics/clarity"
 import "./globals.css"
 import "./reown-custom.css"
-
-// Lazy load analytics - не блокируют первую отрисовку
-const GoogleAnalytics = dynamic(() => import("./google-analytics"), { ssr: false })
-const MicrosoftClarity = dynamic(() => import("@/components/analytics/clarity").then(mod => ({ default: mod.MicrosoftClarity })), { ssr: false })
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
