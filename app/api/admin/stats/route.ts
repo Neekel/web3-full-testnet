@@ -102,6 +102,7 @@ export async function GET(request: NextRequest) {
       usersCount,
       totalPoints,
       totalRituals,
+      totalMeditations,
       totalSpins,
       totalReferrals,
       activeUsers,
@@ -109,6 +110,7 @@ export async function GET(request: NextRequest) {
       supabase.from("users").select("id", { count: "exact", head: true }),
       supabase.from("users").select("total_points"),
       supabase.from("daily_rituals").select("id", { count: "exact", head: true }),
+      supabase.from("daily_meditations").select("id", { count: "exact", head: true }),
       supabase.from("wheel_spins").select("id", { count: "exact", head: true }),
       supabase.from("referrals").select("id", { count: "exact", head: true }),
       supabase
@@ -132,6 +134,7 @@ export async function GET(request: NextRequest) {
         },
         activity: {
           rituals: totalRituals.count || 0,
+          meditations: totalMeditations.count || 0,
           spins: totalSpins.count || 0,
           referrals: totalReferrals.count || 0,
         },

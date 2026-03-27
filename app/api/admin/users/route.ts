@@ -106,8 +106,41 @@ export async function GET(request: NextRequest) {
       console.log("[API] Referrals fetched:", referrals?.length || 0)
     }
 
+    // Get rituals count for each user
+    console.log("[API] Step 5: Fetching rituals...")
+    const { data: rituals, error: ritualsError } = await supabase
+      .from("daily_rituals")
+      .select("user_id")
+      .in("user_id", userIds)
+
+    if (ritualsError) {
+      console.error("[API] Error fetching rituals:", ritualsError)
+    } else {
+      console.log("[API] Rituals fetched:", rituals?.length || 0)
+    }
+
+    // Get meditations count for each user
+    console.log("[API] Step 6: Fetching meditations...")
+    const { data: meditations, error: meditationsError } = await supabase
+      .from("daily_meditations")
+      .select("user_id")
+      .in("user_id", userIds)
+
+    if (meditationsError) {
+      console.error("[API] Error fetching meditations:", meditationsError)
+    } else {
+      console.log("[API] Meditations fetched:", meditations?.length || 0)
+    }
+      .in("referrer_id", userIds)
+
+    if (referralsError) {
+      console.error("[API] Error fetching referrals:", referralsError)
+    } else {
+      console.log("[API] Referrals fetched:", referrals?.length || 0)
+    }
+
     // Calculate statistics for each user
-    console.log("[API] Step 5: Calculating statistics...")
+    console.log("[API] Step 7: Calculating statistics...")
     const completionsMap = new Map()
     completions?.forEach(completion => {
       const userId = completion.user_id
@@ -132,15 +165,27 @@ export async function GET(request: NextRequest) {
       referralsMap.set(referral.referrer_id, (referralsMap.get(referral.referrer_id) || 0) + 1)
     })
 
+    const ritualsMap = new Map()
+    rituals?.forEach(ritual => {
+      ritualsMap.set(ritual.user_id, (ritualsMap.get(ritual.user_id) || 0) + 1)
+    })
+
+    const meditationsMap = new Map()
+    meditations?.forEach(meditation => {
+      meditationsMap.set(meditation.user_id, (meditationsMap.get(meditation.user_id) || 0) + 1)
+    })
+
     // Add statistics to users
-    console.log("[API] Step 6: Building final user list...")
+    console.log("[API] Step 8: Building final user list...")
     const usersWithStats = users.map(user => ({
       ...user,
       tasks_completed: completionsMap.get(user.id)?.task_count || 0,
       points_from_tasks: completionsMap.get(user.id)?.total_earned || 0,
       wheel_spins: spinsMap.get(user.id) || 0,
       referrals_count: referralsMap.get(user.id) || 0,
-      ritual_streak: user.current_streak || 0, // Map current_streak to ritual_streak for frontend
+      rituals_count: ritualsMap.get(user.id) || 0,
+      meditations_count: meditationsMap.get(user.id) || 0,
+      ritual_streak: user.current_streak || 0,
       is_active: user.last_ritual_date && 
         new Date(user.last_ritual_date) > new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
     }))

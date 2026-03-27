@@ -8,7 +8,7 @@ import { Users, BarChart3, Gift, Loader2, TrendingUp, Activity, Award, UserCheck
 interface Stats {
   users: { total: number; active: number }
   points: { total: number }
-  activity: { rituals: number; spins: number; referrals: number }
+  activity: { rituals: number; meditations: number; spins: number; referrals: number }
 }
 
 interface User {
@@ -25,6 +25,8 @@ interface User {
   points_from_tasks: number
   wheel_spins: number
   referrals_count: number
+  rituals_count: number
+  meditations_count: number
   is_active: boolean
 }
 
@@ -270,6 +272,16 @@ export default function AdminPage() {
 
                   <div className="p-6 border border-[#FF9500]/30 bg-[#0a0a0a]">
                     <div className="flex items-center justify-between mb-2">
+                      <Activity className="w-8 h-8 text-purple-400" />
+                    </div>
+                    <div className="text-3xl font-bold text-white mb-1">
+                      {stats.activity.meditations.toLocaleString()}
+                    </div>
+                    <div className="text-white/50 text-sm">Daily Meditations</div>
+                  </div>
+
+                  <div className="p-6 border border-[#FF9500]/30 bg-[#0a0a0a]">
+                    <div className="flex items-center justify-between mb-2">
                       <UserCheck className="w-8 h-8 text-[#FF9500]" />
                     </div>
                     <div className="text-3xl font-bold text-white mb-1">
@@ -282,9 +294,9 @@ export default function AdminPage() {
                 {/* Activity Details */}
                 <div className="p-6 border border-[#FF9500]/30 bg-[#0a0a0a]">
                   <h3 className="text-xl font-bold text-white mb-4">Activity Overview</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
                     <div>
-                      <div className="text-white/50 text-sm mb-2">Wheel Spins</div>
+                      <div className="text-white/50 text-sm mb-2">Daily Spins</div>
                       <div className="text-2xl font-bold text-white">
                         {stats.activity.spins.toLocaleString()}
                       </div>
@@ -303,6 +315,12 @@ export default function AdminPage() {
                         {stats.users.total > 0 
                           ? (stats.points.total / stats.users.total / 100).toFixed(2)
                           : 0}
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-white/50 text-sm mb-2">Total Activities</div>
+                      <div className="text-2xl font-bold text-white">
+                        {(stats.activity.rituals + stats.activity.meditations + stats.activity.spins).toLocaleString()}
                       </div>
                     </div>
                   </div>
@@ -431,6 +449,28 @@ export default function AdminPage() {
                         </th>
                         <th className="text-right py-3 px-4">
                           <button
+                            onClick={() => handleSort("rituals_count")}
+                            className="flex items-center gap-2 ml-auto text-white/70 hover:text-white font-semibold transition"
+                          >
+                            Rituals
+                            {sortBy === "rituals_count" && (
+                              sortOrder === "asc" ? <ArrowUp size={14} /> : <ArrowDown size={14} />
+                            )}
+                          </button>
+                        </th>
+                        <th className="text-right py-3 px-4">
+                          <button
+                            onClick={() => handleSort("meditations_count")}
+                            className="flex items-center gap-2 ml-auto text-white/70 hover:text-white font-semibold transition"
+                          >
+                            Meditations
+                            {sortBy === "meditations_count" && (
+                              sortOrder === "asc" ? <ArrowUp size={14} /> : <ArrowDown size={14} />
+                            )}
+                          </button>
+                        </th>
+                        <th className="text-right py-3 px-4">
+                          <button
                             onClick={() => handleSort("wheel_spins")}
                             className="flex items-center gap-2 ml-auto text-white/70 hover:text-white font-semibold transition"
                           >
@@ -510,6 +550,12 @@ export default function AdminPage() {
                           </td>
                           <td className="py-3 px-4 text-right text-white">
                             {user.tasks_completed}
+                          </td>
+                          <td className="py-3 px-4 text-right text-white">
+                            {user.rituals_count}
+                          </td>
+                          <td className="py-3 px-4 text-right text-white">
+                            {user.meditations_count}
                           </td>
                           <td className="py-3 px-4 text-right text-white">
                             {user.wheel_spins}
