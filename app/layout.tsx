@@ -6,6 +6,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next"
 import { ToastProvider } from "@/components/ui/toast"
 import { Web3Provider } from "./providers"
 import GoogleAnalytics from "./google-analytics"
+import { MicrosoftClarity } from "@/components/analytics/clarity"
 import "./globals.css"
 import "./reown-custom.css"
 
@@ -200,6 +201,7 @@ export default function RootLayout({
       </head>
       <body className={`${playfair.variable} ${inter.variable} font-sans antialiased bg-black text-white`}>
         <GoogleAnalytics />
+        <MicrosoftClarity />
         <Web3Provider>
           <ToastProvider>
             {children}
