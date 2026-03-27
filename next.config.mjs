@@ -61,6 +61,11 @@ const nextConfig = {
         net: false,
         tls: false,
         crypto: false,
+        '@react-native-async-storage/async-storage': false,
+      };
+        net: false,
+        tls: false,
+        crypto: false,
       };
     }
     
