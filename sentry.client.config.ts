@@ -36,10 +36,10 @@ Sentry.init({
   ],
   
   beforeSend(event, hint) {
-    // Don't send events in development
+    // Log events in development
     if (process.env.NODE_ENV === 'development') {
-      console.log('[Sentry] Event captured (not sent in dev):', event);
-      return null;
+      console.log('[Sentry] Event captured in dev:', event);
+      // Still send to Sentry for testing
     }
     
     // Filter out wallet connection errors (user-initiated)
