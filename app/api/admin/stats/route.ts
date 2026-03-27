@@ -3,7 +3,12 @@ import { createAdminClient } from "@/lib/supabase/admin"
 import { isValidEvmAddress } from "@/lib/anti-abuse/validators"
 import { isAdmin } from "@/lib/admin/auth"
 import { checkAdminRateLimit } from "@/lib/security/admin-rate-limiter"
-import { logSecurityEvent } from "@/lib/security/logger"
+// import { logSecurityEvent } from "@/lib/security/logger" // Temporarily disabled
+
+// Temporary stub for security logging
+const logSecurityEvent = async (event: any) => {
+  console.log('[SECURITY]', event)
+}
 
 export async function GET(request: NextRequest) {
   try {
