@@ -5,21 +5,28 @@ import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { ToastProvider } from "@/components/ui/toast"
 import { Web3Provider } from "./providers"
-import GoogleAnalytics from "./google-analytics"
-import { MicrosoftClarity } from "@/components/analytics/clarity"
+import dynamic from "next/dynamic"
 import "./globals.css"
 import "./reown-custom.css"
+
+// Lazy load analytics - не блокируют первую отрисовку
+const GoogleAnalytics = dynamic(() => import("./google-analytics"), { ssr: false })
+const MicrosoftClarity = dynamic(() => import("@/components/analytics/clarity").then(mod => ({ default: mod.MicrosoftClarity })), { ssr: false })
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-playfair",
   display: "swap",
+  preload: true,
+  adjustFontFallback: true,
 })
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
+  preload: true,
+  adjustFontFallback: true,
 })
 
 export const metadata: Metadata = {
@@ -190,6 +197,17 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <head>
+        {/* DNS Prefetch для внешних доменов */}
+        <link rel="dns-prefetch" href="https://xxgcwemlorjovscnxhst.supabase.co" />
+        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+        <link rel="dns-prefetch" href="https://www.clarity.ms" />
+        <link rel="dns-prefetch" href="https://rpc-amoy.polygon.technology" />
+        
+        {/* Preconnect для критичных доменов */}
+        <link rel="preconnect" href="https://xxgcwemlorjovscnxhst.supabase.co" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
