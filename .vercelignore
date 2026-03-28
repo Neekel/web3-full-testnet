@@ -54,5 +54,6 @@ scripts/test-*.js
 scripts/check-*.js
 scripts/setup-*.js
 
-# Docs (not needed for build)
+# Docs (not needed for build) - but keep public/docs
 docs/
+!public/docs/
