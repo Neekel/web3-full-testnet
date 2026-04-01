@@ -4,7 +4,7 @@ import { useEffect, useState, Suspense, useCallback, useRef } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import Link from "next/link"
 import { formatAddress } from "@/lib/web3/ethereum"
-import { User, Flame, History, LogOut, ListTodo, Gift, LayoutDashboard, Zap, TrendingUp } from "lucide-react"
+import { User, Flame, History, LogOut, ListTodo, Gift, LayoutDashboard, Zap, TrendingUp, Trophy } from "lucide-react"
 import { DailyRitual } from "@/components/dashboard/daily-ritual"
 import { DailyMeditation } from "@/components/dashboard/daily-meditation"
 import { AskKabbalah } from "@/components/dashboard/ask-kabbalah"
@@ -733,6 +733,13 @@ function DashboardContent() {
                 <span className="hidden sm:inline">{tab.label}</span>
               </button>
             ))}
+            <Link
+              href="/leaderboard"
+              className="flex items-center gap-2 px-4 py-3 text-sm font-medium transition-colors border-b-2 -mb-px text-white/50 border-transparent hover:text-white/70"
+            >
+              <Trophy size={18} />
+              <span className="hidden sm:inline">Leaderboard</span>
+            </Link>
           </div>
         </div>
       </nav>
