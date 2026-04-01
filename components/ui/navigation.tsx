@@ -156,7 +156,7 @@ export function Navigation({ walletAddress, onConnectClick, onDisconnect }: Navi
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
           <div className="md:hidden py-4 border-t border-[#FF9500]/20 bg-black/95">
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-4 px-4">
               {navLinks.map((link) => (
                 <button
                   key={link.href}
@@ -169,7 +169,7 @@ export function Navigation({ walletAddress, onConnectClick, onDisconnect }: Navi
               
               {/* Docs Section */}
               <div className="border-t border-[#FF9500]/20 pt-4 mt-2">
-                <div className="text-white/50 text-xs uppercase tracking-wide mb-2 px-2">Documentation</div>
+                <div className="text-white/50 text-xs uppercase tracking-wide mb-2">Documentation</div>
                 {docsLinks.map((link) => (
                   <a
                     key={link.href}
@@ -224,7 +224,7 @@ export function Navigation({ walletAddress, onConnectClick, onDisconnect }: Navi
                   }}
                   className="mt-2 px-6 py-3 bg-[#FF9500] text-black font-bold text-sm uppercase tracking-wide"
                 >
-                  Join Waitlist
+                  Join Testnet
                 </button>
               )}
             </div>
